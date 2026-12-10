@@ -429,23 +429,12 @@ textarea {
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.hero-rotating {
-  display: inline-block;
-  min-width: 1ch;
-}
-.caret {
-  display: inline-block;
-  width: 3px;
-  height: 0.9em;
-  margin-left: 4px;
-  vertical-align: -0.08em;
-  background: var(--cyan);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+/* The resume headline is a full sentence, so it runs smaller than a short role line. */
+.hero-headline {
+  max-width: 980px;
+  font-size: clamp(18px, 2.1vw, 26px);
+  line-height: 1.35;
+  text-wrap: balance;
 }
 .hero-summary {
   max-width: 640px;
@@ -461,10 +450,10 @@ textarea {
 }
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 56px;
-  max-width: 880px;
+  max-width: 680px;
 }
 .stat {
   display: flex;
@@ -526,7 +515,10 @@ textarea {
 
 @media (max-width: 720px) {
   .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stat {
+    padding: 14px 12px;
   }
   .scroll-hint {
     display: none;
@@ -678,6 +670,13 @@ textarea {
   list-style: none;
   display: grid;
   gap: 14px;
+}
+/* Keep the gap the intro line / project question used to provide when a card has neither. */
+.job-role + .bullets {
+  margin-top: 16px;
+}
+.project-name + .bullets {
+  margin-top: 22px;
 }
 .bullets li {
   position: relative;

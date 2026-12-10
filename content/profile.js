@@ -2,9 +2,10 @@
 //
 // The page, the "Ask about my work" assistant and the Job-fit matcher all read
 // from this file, so the site, the AI features and the resume cannot drift
-// apart. Every sentence follows the resume: starts with a past-tense verb,
-// names the tools, and states a measurable result. Nothing here goes beyond
-// the resume or the public Hugging Face model card.
+// apart. The resume PDF (public/Naga_Venkata_Sai_Chennu_Resume.pdf) is the
+// source for every sentence here; nothing goes beyond it, except the Llama
+// chart's per-benchmark scores, which come from the public Hugging Face model
+// card that the resume links (and agree with every number on the resume).
 
 export const SITE_URL = 'https://chennunagavenkatasai.com';
 export const RESUME_PATH = '/Naga_Venkata_Sai_Chennu_Resume.pdf';
@@ -12,189 +13,171 @@ export const RESUME_PATH = '/Naga_Venkata_Sai_Chennu_Resume.pdf';
 export const person = {
   name: 'Naga Venkata Sai Chennu',
   shortName: 'Naga',
-  title: 'AI Engineer',
+  title: 'AI/ML Engineer',
+  headline:
+    'AI/ML Engineer — Large Language Models (LLMs), AI Agents & Tool Calling, Machine Learning (ML) | M.S. Computer Science, George Mason University (May 2026)',
   location: 'Fairfax, VA',
+  relocation: 'Open to relocation',
+  phone: '(571) 546-6207',
   email: 'nagavenkatasaichennu@gmail.com',
   summary:
-    'I build LLM systems end to end: agents that call tools to finish real tasks, fine-tuned models that keep what they already knew, and the evaluations that prove both work.',
-  rotating: ['LLM agents', 'tool calling', 'fine-tuning', 'model evaluation', 'RAG'],
+    'AI/ML Engineer with production-style LLM experience building AI agents and tool-calling systems in Python and TypeScript. Shipped an LLM system that selects among 29 tools for a WhatsApp chatbot, with payment reliability verified by 250+ replay tests. M.S. in Computer Science (George Mason University, May 2026) with multimodal LLM research: 2,500 images classified at ~90% accuracy, cutting manual review by ~60%.',
   links: {
-    linkedin: 'https://www.linkedin.com/in/naga-venkata-sai-chennu',
+    linkedin: 'https://www.linkedin.com/in/naga-venkata-sai-chennu/',
     github: 'https://github.com/Nagavenkatasai7',
     orcid: 'https://orcid.org/0009-0000-8252-8682',
   },
 };
 
-export const stats = [
-  { value: 5, suffix: '', label: 'peer-reviewed papers' },
-  { value: 50, suffix: '+', label: 'citations' },
-  { value: 6000, suffix: '', label: 'chart images evaluated' },
-  { value: 3, suffix: '', label: 'AI certifications' },
-];
-
 export const experience = [
   {
     id: 'smartremit',
-    org: 'SmartRemit',
-    short: 'SmartRemit',
-    role: 'Co-founder & Lead Engineer',
-    note: 'Sole engineer on a two-person founding team',
+    org: 'SmartRemit.ai',
+    short: 'SmartRemit.ai',
+    role: 'AI Engineering Intern',
     place: 'Remote',
-    dates: 'May 2026 – Present',
-    link: { label: 'smartremit.ai', href: 'https://smartremit.ai' },
-    intro:
-      'Pre-launch startup designed to let people send money abroad over WhatsApp through licensed money-transfer companies.',
-    tags: ['Next.js', 'TypeScript', 'WhatsApp Cloud API', 'LLM tool calling', 'PostgreSQL', 'Upstash Redis', 'Vercel'],
+    dates: 'Jul 2026 – Present',
+    intro: 'Pre-launch startup building a WhatsApp app for sending money abroad.',
+    tags: ['LLMs', 'Tool calling', 'TypeScript', 'PostgreSQL', 'REST APIs', 'Webhooks'],
     bullets: [
       {
         id: 'smartremit-chatbot',
         text:
-          'Led development of the WhatsApp chatbot (Next.js, TypeScript, WhatsApp Cloud API) that completes a money transfer inside one chat. The bot uses LLM tool calling to quote exchange rates, run Persona KYC identity checks, collect recipient details, and send the customer a payment link, so nobody has to leave WhatsApp or fill out a form.',
+          'Implemented tool calling with large language models (LLMs) for the team’s WhatsApp chatbot: the model chooses among 29 tools to quote exchange rates, start identity (KYC) checks, and send payment links.',
       },
       {
         id: 'smartremit-payments',
         text:
-          'Designed the payment backend so no payment is ever charged or paid out twice. Every payment step carries an idempotency key, and each payment event is written through a transactional outbox in PostgreSQL, so a retry or a crash cannot repeat a charge. Customer data is envelope-encrypted, and every action lands in a full audit trail.',
+          'Prevented duplicate charges on retried payment webhooks with idempotency keys and a PostgreSQL transactional outbox that retries failed actions; verified with 250+ replay tests.',
       },
       {
         id: 'smartremit-partners',
-        text:
-          'Built a partner dashboard, a REST API, and signed webhooks so licensed partners can review transfers, check compliance, and connect their own systems. Deployed the platform on Vercel with Neon Postgres and Upstash Redis.',
+        text: 'Built REST API endpoints and signed webhooks for partner integrations in TypeScript.',
       },
     ],
   },
   {
     id: 'gmu',
-    org: 'George Mason University — Costello College of Business',
+    org: 'George Mason University, Costello College of Business',
     short: 'GMU Graduate Research',
-    role: 'AI Systems Engineer (Graduate Research Assistant)',
+    role: 'Graduate Research Assistant',
     place: 'Fairfax, VA',
     dates: 'Aug 2025 – May 2026',
-    intro:
-      'Automated a professor’s trademark research, replacing manual data collection and image review with a scraper and a multimodal LLM.',
-    tags: ['Python', 'Web scraping', 'Claude Vision', 'Multimodal LLMs'],
+    tags: ['Python', 'Claude API', 'Multimodal LLMs', 'Web Scraping'],
     bullets: [
-      {
-        id: 'gmu-scraper',
-        text:
-          'Partnered with Dr. Saurabh Mishra to automate his trademark research. Built a Python scraper with caching and retry handling that collected ~200 USPTO opposition filings from TTABVue and TSDR and turned them into structured records ready for analysis.',
-      },
       {
         id: 'gmu-vision',
         text:
-          'Classified trademark images with Claude Vision (a multimodal LLM) at ~90% accuracy, which cut manual review time by ~60%.',
+          'Classified 2,500 trademark images with a multimodal LLM (Claude API) at ~90% accuracy, reducing manual review by ~60%.',
+      },
+      {
+        id: 'gmu-scraper',
+        text:
+          'Built a Python scraper (caching, retries) that turned ~200 USPTO trademark opposition filings from TTABVue and TSDR into structured records.',
       },
     ],
   },
   {
+    // The owner asked for one general line here: no classifier names, project
+    // specifics, or accuracy figures, even though the resume lists some.
     id: 'klu',
-    org: 'KL University — Department of Computer Science & Engineering',
+    org: 'KL University, Department of Computer Science & Engineering',
     short: 'KL University Research',
     role: 'Undergraduate Researcher, Applied ML',
-    place: 'India',
+    place: 'Vaddeswaram, India',
     dates: 'Jan 2022 – May 2024',
-    intro: 'Ran applied machine-learning research that led to peer-reviewed publications.',
-    tags: ['scikit-learn', 'Ensemble learning', 'Grid search', 'Cross-validation'],
-    bullets: [
-      {
-        id: 'klu-ensemble',
-        text:
-          'Implemented 4 classifiers (Decision Tree, Random Forest, SVM, Logistic Regression), tuned each with grid search and cross-validation, and combined them into an ensemble for hair-fall prediction. The ensemble reached 93% accuracy, compared with 89% for the best single model.',
-      },
-      {
-        id: 'klu-papers',
-        text:
-          'Published 2 first-author papers, one on hair-fall prediction and one on AI in cybersecurity, and presented team research at IEEE ICICT 2023.',
-      },
-    ],
+    tags: [],
+    bullets: [{ id: 'klu-research', text: 'Conducted undergraduate applied machine-learning research.' }],
   },
 ];
 
 export const projects = [
   {
     id: 'vlm',
-    name: 'VLM Chart-Understanding Study',
-    kicker: 'Evaluation research · CS 692, advised by Prof. Bo Han',
-    question: 'Can a frontier vision-language model still read a chart once the chart is drawn in 3D?',
-    tags: ['GPT-5.4', 'ChartX benchmark', 'McNemar’s test', 'Python'],
+    name: 'Chart Understanding in Vision-Language Models',
+    kicker: 'CS 692 course project (Prof. Bo Han)',
+    date: 'Mar 2026',
+    tags: ['GPT-5.4', 'ChartX benchmark', 'Vision-language models', 'Matplotlib'],
     bullets: [
       {
         id: 'vlm-eval',
         text:
-          'Evaluated GPT-5.4 on chart question answering with the ChartX benchmark: 6,000 chart images across 18 chart types. Accuracy fell from 85.7% on 2D charts to 59.3% on 3D charts, and McNemar’s test showed the drop is statistically significant.',
+          'Evaluated GPT-5.4 with a co-author on the 6,000-image ChartX benchmark (18 chart types): 87.7% accuracy on 2D bar charts vs. 59.3% on 3D bar charts.',
       },
       {
-        id: 'vlm-why',
+        id: 'vlm-flaw',
         text:
-          'Found why: 3D views hide or distort parts of the chart, so the model cannot read values it cannot see. Also found a flaw in the benchmark itself, where some questions asked for exact numbers the image never showed. Adding data labels to those charts raised accuracy from 51.6% to 97.7%.',
+          'Found a benchmark flaw: many treemap questions ask for numbers the chart does not show. Re-rendering those treemaps in Matplotlib as labeled 3D charts raised accuracy from 52.7% to 97.7% on 220 paired questions.',
       },
     ],
     chart: 'vlm',
   },
   {
     id: 'llama',
-    name: 'Finance-Tuned Llama 3.2 1B',
-    kicker: 'Fine-tuning · Personal project',
-    question: 'Can a small model learn finance without forgetting everything else it knew?',
-    tags: ['LoRA', 'Hugging Face PEFT', 'TRL SFTTrainer', 'MMLU · GSM8K · IFEval'],
-    link: { label: 'Model on Hugging Face', href: 'https://huggingface.co/Venkat9990/finance-specialist-v7' },
+    name: 'Finance-Tuned Llama 3.2 1B Instruct',
+    kicker: 'Personal project',
+    tags: ['LoRA', 'PEFT', 'TRL', 'MMLU · GSM8K · IFEval'],
+    link: { label: 'huggingface.co/Venkat9990/finance-specialist-v7', href: 'https://huggingface.co/Venkat9990/finance-specialist-v7' },
     bullets: [
       {
         id: 'llama-train',
         text:
-          'Fine-tuned Llama 3.2 1B Instruct on 5,675 finance examples with LoRA (Hugging Face PEFT, TRL SFTTrainer) and published the model on Hugging Face. Cleaned the training data first, removing 72% of 20,000 loaded examples as noisy or duplicate.',
-      },
-      {
-        id: 'llama-forgetting',
-        text:
-          'Benchmarked every version on MMLU, GSM8K, and IFEval. An earlier run lost 7.4 MMLU points to catastrophic forgetting, so I traced the cause and fixed it: lowered the LoRA rank to 8, trained only the attention layers, cut the learning rate 5x, and trained for a single epoch.',
+          'Fine-tuned Llama 3.2 1B Instruct with LoRA (PEFT, TRL) on 5,675 finance instruction examples filtered from 20,000.',
       },
       {
         id: 'llama-result',
         text:
-          'Held the final model at 45.9% on MMLU vs. 46.1% for the base model, and recovered 25.9 points on GSM8K and 15.7 points on IFEval compared with the earlier run. Training took under 7 minutes on one NVIDIA A100.',
+          'Kept general skills close to the base model (MMLU 45.9% vs. 46.1%; GSM8K and IFEval down 1.6 and 2.0 points), where an earlier run had lost 7.4 MMLU points.',
       },
     ],
     chart: 'llama',
   },
   {
-    id: 'mail',
-    name: 'Mail Agent',
-    kicker: 'Self-hosted AI mail platform · TypeScript',
-    question: 'Can one private inbox triage and draft replies across every email account I own?',
-    tags: ['TypeScript', 'Gemma via Ollama', 'AES-256-GCM', 'LLM triage'],
+    id: 'survey',
+    name: 'Student Survey Web Application (Java, Spring Boot, MySQL)',
+    kicker: 'SWE 642 course project',
+    date: 'Mar 2025',
+    tags: ['Java 17', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'Amazon RDS', 'REST APIs'],
     bullets: [
       {
-        id: 'mail-inbox',
+        id: 'survey-build',
         text:
-          'Created a self-hosted web app that combines 5 email accounts (Gmail, iCloud, Fastmail, Zoho) into one inbox, with LLM triage and reply drafting powered by Gemma via Ollama, running locally or in the cloud.',
-      },
-      {
-        id: 'mail-security',
-        text:
-          'Encrypted stored credentials with AES-256-GCM and sandboxed email HTML in an iframe, so a malicious email cannot run code inside the app. Automated follow-ups stop on their own when the recipient replies or unsubscribes.',
+          'Built a student survey web application with two classmates for a course project using Java 17, Spring Boot, Spring Data JPA, and MySQL on Amazon RDS; implemented GET, POST, PUT, and DELETE REST endpoints.',
       },
     ],
   },
 ];
 
-// Numbers behind the interactive charts. VLM figures come from the resume;
-// Llama figures come from the public model card (finance-specialist-v7).
+// Numbers behind the interactive charts. VLM figures come from the resume.
+// Llama figures come from the public model card (finance-specialist-v7) that
+// the resume links; they match the resume's MMLU 45.9% vs. 46.1%, GSM8K -1.6,
+// IFEval -2.0, and the earlier run's -7.4 MMLU points.
 export const vlmResults = {
-  dimension: [
-    { label: '2D charts', value: 85.7 },
-    { label: '3D charts', value: 59.3 },
-  ],
-  dataLabels: [
-    { label: 'Without data labels', value: 51.6 },
-    { label: 'With data labels', value: 97.7 },
-  ],
+  dimension: {
+    button: '2D vs 3D',
+    title: 'GPT-5.4 accuracy on ChartX bar charts',
+    caption: 'Same model, same benchmark: 87.7% accuracy on 2D bar charts vs. 59.3% on 3D bar charts.',
+    rows: [
+      { label: '2D bar charts', value: 87.7 },
+      { label: '3D bar charts', value: 59.3 },
+    ],
+  },
+  treemaps: {
+    button: 'Treemap fix',
+    title: 'Treemap questions asking for numbers the chart does not show',
+    caption:
+      'Re-rendering those treemaps in Matplotlib as labeled 3D charts raised accuracy from 52.7% to 97.7% on 220 paired questions.',
+    rows: [
+      { label: 'Original treemaps', value: 52.7 },
+      { label: 'Re-rendered as labeled 3D charts', value: 97.7 },
+    ],
+  },
 };
 
 export const llamaResults = {
   series: [
     { key: 'base', label: 'Base Llama 3.2 1B' },
-    { key: 'v6', label: 'Earlier run (forgot)' },
+    { key: 'v6', label: 'Earlier run' },
     { key: 'v7', label: 'Final model' },
   ],
   benchmarks: [
@@ -202,28 +185,15 @@ export const llamaResults = {
     { name: 'GSM8K', detail: 'grade-school math reasoning', base: 33.59, v6: 6.07, v7: 31.99 },
     { name: 'IFEval', detail: 'instruction following', base: 43.07, v6: 25.32, v7: 41.04 },
   ],
+  caption:
+    'Kept general skills close to the base model (MMLU 45.9% vs. 46.1%; GSM8K and IFEval down 1.6 and 2.0 points), where an earlier run had lost 7.4 MMLU points.',
 };
 
 export const publications = {
-  items: [
-    {
-      id: 'pub-hairfall',
-      title: 'Enhancing Hairfall Prediction: A Comparative Analysis of Individual Algorithms and an Ensemble Method',
-      venue: 'IJRITCC',
-      year: 2023,
-      role: 'First author',
-      href: 'https://doi.org/10.17762/ijritcc.v11i6s.6958',
-    },
-    {
-      id: 'pub-cyber',
-      title: 'Assessing the Effectiveness of Artificial Intelligence Techniques in Mitigating Cybersecurity Risks',
-      venue: 'IJISAE',
-      year: 2023,
-      role: 'First author',
-    },
-  ],
-  summary: '5 peer-reviewed papers (2 first-author, 50+ citations), including IEEE ICICT 2023.',
-  icictHref: 'https://doi.org/10.1109/ICICT57646.2023.10134057',
+  count: 5,
+  firstAuthor: 2,
+  venues: ['IJRITCC', 'IJISAE', 'IEEE ICICT'],
+  summary: '5 peer-reviewed papers, 2 as first author (IJRITCC, IJISAE, IEEE ICICT).',
 };
 
 export const education = [
@@ -232,28 +202,85 @@ export const education = [
     degree: 'M.S., Computer Science',
     school: 'George Mason University',
     place: 'Fairfax, VA',
-    gpa: 'GPA 3.57 / 4.00',
-    date: 'May 2026',
+    gpa: 'GPA 3.57/4.00',
+    date: 'Aug 2024 – May 2026',
   },
   {
     id: 'edu-klu',
-    degree: 'B.Tech, Computer Science & Engineering',
+    degree: 'B.Tech, Computer Science & Engineering (AI specialization)',
     school: 'KL University',
-    place: 'India',
-    gpa: 'GPA 8.7 / 10',
-    date: 'May 2024',
+    place: 'Vaddeswaram, India',
+    gpa: 'CGPA 8.7/10',
+    honors: 'First Class with Distinction',
+    date: 'May 2020 – May 2024',
   },
 ];
 
 export const skills = [
-  { id: 'skills-backend', group: 'Languages & Backend', items: ['Python', 'TypeScript', 'SQL', 'Bash', 'Next.js', 'FastAPI', 'PostgreSQL', 'Redis'] },
-  { id: 'skills-llm', group: 'LLM & Agents', items: ['Claude API', 'OpenAI API', 'Ollama', 'Tool calling', 'RAG', 'Embeddings', 'Hybrid search', 'Chroma', 'Prompt engineering'] },
-  { id: 'skills-ml', group: 'ML & Training', items: ['PyTorch', 'Hugging Face Transformers', 'TRL', 'PEFT', 'LoRA', 'QLoRA', 'DPO', 'GRPO', 'scikit-learn'] },
-  { id: 'skills-deploy', group: 'Deployment & Evaluation', items: ['Docker', 'CI/CD', 'Vercel', 'AWS', 'vLLM', 'GGUF', 'Quantization', 'LLM evaluation (MMLU, GSM8K, IFEval)'] },
+  { id: 'skills-languages', group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Bash'] },
+  {
+    id: 'skills-llm',
+    group: 'LLMs',
+    items: [
+      'Retrieval-Augmented Generation (RAG)',
+      'Vector Databases',
+      'Claude API',
+      'OpenAI API',
+      'Ollama',
+      'tool calling',
+      'prompt engineering',
+      'LLM evaluation',
+      'Multimodal LLMs',
+      'AI Agents',
+    ],
+  },
+  {
+    id: 'skills-ml',
+    group: 'Machine learning',
+    items: ['PyTorch', 'Hugging Face Transformers', 'PEFT', 'LoRA', 'TRL', 'scikit-learn', 'Model Evaluation', 'Data Analysis', 'Statistics'],
+  },
+  {
+    id: 'skills-backend',
+    group: 'Backend and tools',
+    items: [
+      'PostgreSQL',
+      'MySQL',
+      'REST APIs',
+      'webhooks',
+      'Vitest',
+      'Git',
+      'Docker',
+      'AWS (EC2, S3, RDS)',
+      'Matplotlib',
+      'Relational Databases',
+      'Web Scraping',
+      'ETL',
+    ],
+  },
+  {
+    id: 'skills-swe',
+    group: 'Software Engineering',
+    items: [
+      'Data Structures and Algorithms',
+      'Object-Oriented Programming',
+      'Software Testing',
+      'Distributed Systems',
+      'System Design',
+      'Data Pipelines',
+      'REST API Development',
+      'API Integration',
+    ],
+  },
 ];
 
 export const certifications = [
   { id: 'cert-aws', name: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services', href: 'https://www.credly.com/badges/b83ddb08-8a1f-42be-a0f1-8cf63652d43c' },
   { id: 'cert-nvidia', name: 'NVIDIA-Certified Associate: Generative AI LLMs', issuer: 'NVIDIA', href: 'https://www.credly.com/badges/872528da-8ea5-4efe-9e46-8bf599831274' },
-  { id: 'cert-anthropic', name: 'Claude Code in Action', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/8hsq5c9qc9i5' },
+];
+
+// Hero stats, derived from the facts above so they cannot disagree with them.
+export const stats = [
+  { value: publications.count, suffix: '', label: 'peer-reviewed papers' },
+  { value: publications.firstAuthor, suffix: '', label: 'as first author' },
+  { value: certifications.length, suffix: '', label: 'certifications' },
 ];

@@ -4,7 +4,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { person, SITE_URL } from '@/content/profile';
 
-const description = `${person.name} — ${person.title}. ${person.summary}`;
+const description = `${person.name} — ${person.headline}. ${person.summary}`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

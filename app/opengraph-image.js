@@ -55,7 +55,7 @@ export default function OpengraphImage() {
             {person.title}
           </div>
           <div style={{ marginTop: 22, fontSize: 28, color: '#a3a3b8', maxWidth: 980 }}>
-            LLM agents · fine-tuning · model evaluation · RAG
+            {person.headline.replace(`${person.title} — `, '')}
           </div>
         </div>
       </div>

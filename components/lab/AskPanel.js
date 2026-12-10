@@ -5,9 +5,9 @@ import { postJson } from './api';
 
 const SUGGESTED = [
   'What has Naga built with LLM tool calling?',
-  'How did Naga fix catastrophic forgetting?',
-  'What did the VLM chart study find?',
-  'How does SmartRemit avoid double payments?',
+  'How does the finance-tuned Llama compare with the base model?',
+  'What did the chart-understanding study find?',
+  'How did Naga prevent duplicate charges at SmartRemit.ai?',
   'What is Naga’s education?',
 ];
 
