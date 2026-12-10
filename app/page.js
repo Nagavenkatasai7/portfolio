@@ -1,6 +1,5 @@
 import Nav from '@/components/Nav';
 import HeroCanvas from '@/components/HeroCanvas';
-import RotatingText from '@/components/RotatingText';
 import Counter from '@/components/Counter';
 import Effects from '@/components/Effects';
 import VlmChart from '@/components/VlmChart';
@@ -50,6 +49,7 @@ const jsonLd = {
   '@type': 'Person',
   name: person.name,
   jobTitle: person.title,
+  description: person.headline,
   url: SITE_URL,
   email: `mailto:${person.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Fairfax', addressRegion: 'VA', addressCountry: 'US' },
@@ -79,15 +79,13 @@ export default function Home() {
           <div className="container">
             <span className="hero-badge">
               <span className="dot" aria-hidden="true" />
-              {person.title} · {person.location}
+              {person.title} · {person.location} · {person.relocation}
             </span>
             <h1 className="hero-name" id="hero-name">
               <NameLine text={line1} offset={0} />
               <NameLine text={line2} offset={line1.length} />
             </h1>
-            <p className="hero-role">
-              Building <RotatingText words={person.rotating} />
-            </p>
+            <p className="hero-role hero-headline">{person.headline}</p>
             <p className="hero-summary">{person.summary}</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#lab">
@@ -138,7 +136,7 @@ export default function Home() {
                   Where I’ve <span className="grad-text">shipped</span>
                 </span>
               }
-              sub="From a pre-launch fintech startup to university research: LLM systems that do real work, measured by real numbers."
+              sub="An AI engineering internship at a pre-launch startup, and research at two universities."
             />
             <div className="timeline">
               {experience.map((job, i) => (
@@ -155,20 +153,21 @@ export default function Home() {
                   <div>
                     <h3 className="job-org">{job.org}</h3>
                     <p className="job-role">{job.role}</p>
-                    {job.note && <p className="job-note">{job.note}</p>}
-                    <p className="job-intro">{job.intro}</p>
+                    {job.intro && <p className="job-intro">{job.intro}</p>}
                     <ul className="bullets">
                       {job.bullets.map((b) => (
                         <li key={b.id}>{b.text}</li>
                       ))}
                     </ul>
-                    <ul className="tags" aria-label="Tools">
-                      {job.tags.map((t) => (
-                        <li className="tag" key={t}>
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
+                    {job.tags.length > 0 && (
+                      <ul className="tags" aria-label="Tools">
+                        {job.tags.map((t) => (
+                          <li className="tag" key={t}>
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </article>
               ))}
@@ -183,10 +182,10 @@ export default function Home() {
               eyebrow="Projects"
               title={
                 <span id="projects-title">
-                  Questions I <span className="grad-text">answered</span>
+                  What I’ve <span className="grad-text">built &amp; measured</span>
                 </span>
               }
-              sub="Each project starts with a question and ends with a measured answer. The charts are interactive."
+              sub="Two course projects and one personal project. The charts are interactive."
             />
             <div className="projects">
               {projects.map((p, i) => (
@@ -198,9 +197,11 @@ export default function Home() {
                 >
                   <div>
                     <span className="project-num">0{i + 1}</span>
-                    <p className="project-kicker">{p.kicker}</p>
+                    <p className="project-kicker">
+                      {p.kicker}
+                      {p.date && ` · ${p.date}`}
+                    </p>
                     <h3 className="project-name">{p.name}</h3>
-                    <p className="project-question">{p.question}</p>
                     <ul className="bullets">
                       {p.bullets.map((b) => (
                         <li key={b.id}>{b.text}</li>
@@ -265,31 +266,12 @@ export default function Home() {
                 </span>
               }
             />
-            <div className="pubs">
-              {publications.items.map((pub, i) => (
-                <article className="card glow pub" key={pub.id} data-reveal style={{ '--delay': `${i * 80}ms` }}>
-                  <span className="pub-venue">
-                    {pub.venue} · {pub.year} · {pub.role}
-                  </span>
-                  <h3>{pub.title}</h3>
-                  {pub.href && (
-                    <a className="ext-link" href={pub.href} target="_blank" rel="noopener">
-                      Read the paper ↗
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
             <div className="card pub-summary" data-reveal>
               <p>
                 <span className="grad-text" style={{ fontWeight: 700 }}>
-                  5 peer-reviewed papers
-                </span>{' '}
-                (2 first-author, 50+ citations), including{' '}
-                <a className="ext-link" href={publications.icictHref} target="_blank" rel="noopener">
-                  IEEE ICICT 2023
-                </a>
-                .
+                  {publications.count} peer-reviewed papers
+                </span>
+                , {publications.firstAuthor} as first author ({publications.venues.join(', ')}).
               </p>
               <a className="btn" href={person.links.orcid} target="_blank" rel="noopener">
                 Full list on ORCID ↗
@@ -345,6 +327,7 @@ export default function Home() {
                     <p>
                       {e.school} · {e.place}
                     </p>
+                    {e.honors && <p>{e.honors}</p>}
                     <div className="row">
                       <span>{e.gpa}</span>
                       <span>{e.date}</span>
@@ -378,7 +361,13 @@ export default function Home() {
               <h2 id="contact-title">
                 Let’s build something <span className="grad-text">that works.</span>
               </h2>
-              <p>Email is the fastest way to reach me. My resume, LinkedIn, and this site tell the same story.</p>
+              <p>
+                Based in {person.location}. {person.relocation}. Email is the fastest way to reach me, or call{' '}
+                <a className="ext-link" href={`tel:+1${person.phone.replace(/\D/g, '')}`}>
+                  {person.phone}
+                </a>
+                . My resume, LinkedIn, and this site tell the same story.
+              </p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href={`mailto:${person.email}`}>
                   {person.email}

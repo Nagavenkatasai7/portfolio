@@ -63,10 +63,7 @@ export default function LlamaChart({ data }) {
           </div>
         ))}
       </div>
-      <p className="viz-caption">
-        The earlier run collapsed on math (33.6% → 6.1% on GSM8K). The final model stayed within 2.1 points of the base model on all three
-        benchmarks.
-      </p>
+      <p className="viz-caption">{data.caption}</p>
     </figure>
   );
 }
